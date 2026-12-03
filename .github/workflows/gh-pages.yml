@@ -92,6 +92,9 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install
+      - name: Verify public activity data
+        run: python3 run_page/validate_public_data.py src/static/activities.json
+
       - name: Build
         env:
           REPO_NAME: ${{ github.event.repository.name }}
