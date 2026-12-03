@@ -26,3 +26,8 @@ route.png
 route.svg
 
 .env
+
+# Local activity inputs and previews
+/preview-data/
+/run_page/data.db
+/scripts/data.db

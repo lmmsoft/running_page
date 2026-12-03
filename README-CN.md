@@ -1,3 +1,15 @@
+## 本地预览 Garmin 活动
+
+用 GarminDB 已下载的活动摘要目录验证跑步、骑行、划船和其他运动。命令会按活动 ID 合并详细摘要与列表摘要，并把预览 JSON 放在 Git 忽略的目录。
+
+```bash
+mkdir -p -m 700 preview-data
+python3 run_page/garmin_preview.py ~/HealthData/FitFiles/Activities --output preview-data/activities.json
+RUNNING_PAGE_PREVIEW_DIR=preview-data PATH_PREFIX=/running_page pnpm dev --host 127.0.0.1
+```
+
+打开终端显示的地址下的 `/running_page/`。该文件包含日期、距离和时长等个人活动信息，仅供本机预览。公开构建默认使用 `src/static/activities.json`。地图轨迹需要从获准公开的原始记录另外生成。
+
 ## Note
 
 1. clone or Fork before vercel 404 need to pull the latest code

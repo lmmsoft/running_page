@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { activitySport } from '../sports';
 import type { Activity, SportFilter } from '../types';
 
 // Canonical province extraction — handles all 3 location_country formats,
@@ -106,7 +107,7 @@ export function useFilteredActivities(
   return useMemo(() => {
     let filtered = activities;
     if (filter !== 'all') {
-      filtered = filtered.filter((a) => a.type === filter);
+      filtered = filtered.filter((a) => activitySport(a) === filter);
     }
     if (year) {
       filtered = filtered.filter((a) => {
@@ -207,7 +208,7 @@ export function getAvailableYears(activities: Activity[]): number[] {
 }
 
 // Async data loading (fetch-based, compatible with Suspense)
-import activitiesUrl from '@/static/activities.json?url';
+import activitiesUrl from '@activity-data/activities.json?url';
 
 let activityDataCache: Activity[] | null = null;
 let activityDataError: unknown = null;

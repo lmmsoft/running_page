@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { Activity } from '../utils/utils';
 import { locationForRun, titleForRun } from '../utils/utils';
-import activitiesUrl from '@/static/activities.json?url';
+import activitiesUrl from '@activity-data/activities.json?url';
 import { COUNTRY_STANDARDIZATION } from '../static/city';
 
 interface ProcessedActivities {

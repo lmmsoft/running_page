@@ -1,10 +1,13 @@
 import process from 'node:process';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import yaml from '@modyfi/vite-plugin-yaml';
 import svgr from 'vite-plugin-svgr';
+
+const projectDir = fileURLToPath(new URL('.', import.meta.url));
 
 const colorClassMapping: { [key: string]: string } = {
   '#1a1a1a': 'svg-color-bg',
@@ -87,11 +90,14 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@config': path.resolve(__dirname, 'config.yml'),
-      '@core': path.resolve(__dirname, './src/core'),
-      '@themes': path.resolve(__dirname, './src/themes'),
-      '@assets': path.resolve(__dirname, './assets'),
+      '@': path.resolve(projectDir, './src'),
+      '@config': path.resolve(projectDir, 'config.yml'),
+      '@activity-data': process.env.RUNNING_PAGE_PREVIEW_DIR
+        ? path.resolve(process.env.RUNNING_PAGE_PREVIEW_DIR)
+        : path.resolve(projectDir, './src/static'),
+      '@core': path.resolve(projectDir, './src/core'),
+      '@themes': path.resolve(projectDir, './src/themes'),
+      '@assets': path.resolve(projectDir, './assets'),
     },
   },
   build: {

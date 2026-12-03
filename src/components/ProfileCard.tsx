@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { activitySport } from '../core/sports';
 import type { Activity, SportFilter } from '../types';
 import { useLocale } from '../hooks/useLocale';
 import {
@@ -21,7 +22,9 @@ export const ProfileCard = memo(function ProfileCard({
 
   // Filter activities by sport type for distance/count/time
   const filteredActivities =
-    filter === 'all' ? activities : activities.filter((a) => a.type === filter);
+    filter === 'all'
+      ? activities
+      : activities.filter((a) => activitySport(a) === filter);
 
   const totalDistance = filteredActivities.reduce((s, a) => s + a.distance, 0);
   const totalCount = filteredActivities.length;

@@ -21,7 +21,7 @@ export const messages: Record<Locale, Record<string, string>> = {
     heatmapTitle: '活动热力图',
     less: '少',
     more: '多',
-    activityLog: '跑步记录',
+    activityLog: '运动记录',
     showing: '显示',
     of: '/',
     home: '首页',

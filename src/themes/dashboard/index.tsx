@@ -8,7 +8,8 @@ import {
   useRef,
   useState,
 } from 'react';
-import type { Activity } from '@/types';
+import type { Activity, SportFilter } from '@/types';
+import { SportPicker } from '@/components/SportPicker';
 import {
   useFilteredActivities,
   getAvailableYears,
@@ -55,7 +56,7 @@ function Dashboard() {
   const activities = getActivityData() as Activity[];
   const { dark, toggle } = useTheme();
   const { t } = useLocale();
-  const [filter] = useState('all' as const);
+  const [filter, setFilter] = useState<SportFilter>('all');
   const [year, setYear] = useState<number | null>(null);
   const [selectedActivity, setSelectedActivity] = useState<Activity | null>(
     null
@@ -86,7 +87,9 @@ function Dashboard() {
   const [currentYear] = useState(() => new Date().getFullYear());
   const years = useMemo(() => getAvailableYears(activities), [activities]);
   const filtered = useFilteredActivities(activities, filter, year);
-  const heatmapYear = year ?? years[0] ?? currentYear;
+  const sportActivities = useFilteredActivities(activities, filter, null);
+  const heatmapYear =
+    year ?? getAvailableYears(sportActivities)[0] ?? currentYear;
 
   // Activities filtered to the selected province (for RouteMap)
   const provinceFiltered = useMemo(() => {
@@ -152,6 +155,7 @@ function Dashboard() {
             onSelectActivity={(activity) => {
               navigate('home');
               setYear(null);
+              setFilter('all');
               selectActivity(activity);
             }}
           />
@@ -159,7 +163,6 @@ function Dashboard() {
           <TracksPage
             activities={activities}
             dark={dark}
-            filter={filter}
             onSelectActivity={selectActivity}
             onBack={() => {
               navigate('home');
@@ -168,6 +171,17 @@ function Dashboard() {
           />
         ) : (
           <main className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 sm:py-6">
+            <div className="mb-4">
+              <SportPicker
+                activities={activities}
+                value={filter}
+                onChange={(sport) => {
+                  setFilter(sport);
+                  setYear(null);
+                  selectProvince(null);
+                }}
+              />
+            </div>
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_380px]">
               {/* Left column */}
               <div className="min-w-0 space-y-6 overflow-hidden">
@@ -179,7 +193,8 @@ function Dashboard() {
                   onSelectActivity={selectActivity}
                 />
                 <ContributionHeatmap
-                  activities={activities}
+                  key={filter}
+                  activities={sportActivities}
                   year={heatmapYear}
                   filter={filter}
                   onSelectActivity={selectActivity}
@@ -218,7 +233,7 @@ function Dashboard() {
                   />
                 </div>
                 <PersonalBest
-                  activities={activities}
+                  activities={sportActivities}
                   onSelectActivity={selectActivity}
                 />
                 <CalendarWidget
